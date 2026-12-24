@@ -1,0 +1,18 @@
+{
+  "name": "glauncher-relay",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GLauncher WebSocket Relay — expone mundos LAN de Minecraft a través de Render.com",
+  "main": "relay.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node relay.js",
+    "dev": "node --watch relay.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

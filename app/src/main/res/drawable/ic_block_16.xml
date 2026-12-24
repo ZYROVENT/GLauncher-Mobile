@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="16dp"
+    android:viewportWidth="16"
+    android:viewportHeight="16">
+    <!-- Isometric Minecraft Cube with distinct top, left, right facets -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,1 L14.5,4.5 L8,8 L1.5,4.5 Z"/>
+    <path
+        android:fillColor="#D8D8D8"
+        android:pathData="M1.5,4.5 L8,8 L8,15 L1.5,11.5 Z"/>
+    <path
+        android:fillColor="#AFAFAF"
+        android:pathData="M8,8 L14.5,4.5 L14.5,11.5 L8,15 Z"/>
+</vector>
