@@ -3,6 +3,12 @@ package com.zyrovent.glauncher.ui.screens
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -233,14 +239,11 @@ fun SettingsScreen(
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
             ) {
-                androidx.compose.animation.AnimatedContent(
+                AnimatedContent(
                     targetState = category,
                     transitionSpec = {
-                        (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(180)) +
-                            androidx.compose.animation.slideInVertically(
-                                androidx.compose.animation.core.tween(220)
-                            ) { it / 18 }) togetherWith
-                            androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120))
+                        (fadeIn(tween(180)) + slideInVertically(tween(220)) { it / 18 }) togetherWith
+                            fadeOut(tween(120))
                     },
                     label = "settingsCategory"
                 ) { activeCategory ->
