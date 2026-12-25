@@ -142,6 +142,12 @@ fun ChatScreen(
         }
     }
 
+    // Al entrar o cambiar la sesión se recargan los amigos. Antes solo se
+    // cargaban al crear el ViewModel y la lista se quedaba vacía.
+    LaunchedEffect(session?.token) {
+        if (session != null) vm.refreshFriends()
+    }
+
     // Racha de chat: cuenta los días en los que se escribe al menos un mensaje.
     val context = LocalContext.current
     val streakStore = remember { StreakStore(context.applicationContext) }
@@ -248,6 +254,7 @@ fun ChatScreen(
                     }
                 }
             ) {
+                // Si falla la carga no se queda vacío en silencio: se explica el error.
                 // Buscador simplificado
                 Row(
                     Modifier.fillMaxWidth(),
@@ -270,6 +277,43 @@ fun ChatScreen(
                         tone = McButtonTone.Ghost,
                         height = 36.dp,
                         modifier = Modifier.width(112.dp)
+                    )
+                }
+
+                val errorAmigos = state.error
+                if (errorAmigos != null) {
+                    Spacer(Modifier.height(4.dp))
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(com.zyrovent.glauncher.ui.theme.ControlShape)
+                            .background(Gold.copy(alpha = 0.14f))
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        PixelText(
+                            text = errorAmigos,
+                            color = Gold,
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 2,
+                            modifier = Modifier.weight(1f)
+                        )
+                        McButton(
+                            text = "Reintentar",
+                            onClick = vm::refreshFriends,
+                            tone = McButtonTone.Ghost,
+                            height = 28.dp,
+                            modifier = Modifier.width(92.dp)
+                        )
+                    }
+                } else if (state.status.isNotBlank() && state.bundle.friends.isEmpty()) {
+                    Spacer(Modifier.height(4.dp))
+                    PixelText(
+                        text = state.status,
+                        color = BedrockTextDim,
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1
                     )
                 }
 
@@ -346,6 +390,18 @@ fun ChatScreen(
                                 user = user,
                                 onAccept = { vm.acceptFriend(user.id) },
                                 onReject = { vm.removeFriend(user.id) }
+                            )
+                        }
+                    }
+                    if (state.bundle.sent.isNotEmpty()) {
+                        item { SectionLabel("Enviadas (${state.bundle.sent.size})") }
+                        itemsIndexed(state.bundle.sent) { _, user ->
+                            ContactRow(
+                                user = user,
+                                selected = false,
+                                onClick = {},
+                                tag = "PENDIENTE",
+                                onInfo = { infoUser = user }
                             )
                         }
                     }
